@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Habify - Daily Habit Tracker</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-leaf"></i>
+            </div>
+
+            <div>
+                <h2>Habify</h2>
+                <span>Build better days</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <button
+                class="nav-item active"
+                data-section="dashboard"
+            >
+                <i class="fa-solid fa-grid-2"></i>
+                <span>Dashboard</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="habits"
+            >
+                <i class="fa-solid fa-list-check"></i>
+                <span>My Habits</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="calendar"
+            >
+                <i class="fa-solid fa-calendar-days"></i>
+                <span>Calendar</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="reminders"
+            >
+                <i class="fa-solid fa-bell"></i>
+                <span>Reminders</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="achievements"
+            >
+                <i class="fa-solid fa-trophy"></i>
+                <span>Achievements</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="notes"
+            >
+                <i class="fa-solid fa-note-sticky"></i>
+                <span>Notes</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="analytics"
+            >
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Analytics</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-section="settings"
+            >
+                <i class="fa-solid fa-gear"></i>
+                <span>Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-quote">
+                <i class="fa-solid fa-quote-left"></i>
+
+                <p>
+                    Small habits create remarkable results.
+                </p>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div class="mobile-menu" id="mobileMenu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <div class="page-heading">
+                <span id="currentDate"></span>
+                <h1 id="pageTitle">Good morning! 👋</h1>
+            </div>
+
+            <div class="topbar-actions">
+
+                <button
+                    class="icon-button"
+                    id="notificationBtn"
+                    title="Notifications"
+                >
+                    <i class="fa-regular fa-bell"></i>
+                    <span class="notification-dot"></span>
+                </button>
+
+                <div class="profile">
+                    <div class="avatar">
+                        U
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>My Habits</strong>
+                        <span>Daily Explorer</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section
+            class="page-section active"
+            id="dashboardSection"
+        >
+
+            <!-- HERO -->
+
+            <div class="hero-card">
+
+                <div class="hero-content">
+
+                    <span class="hero-label">
+                        <i class="fa-solid fa-sparkles"></i>
+                        TODAY'S FOCUS
+                    </span>
+
+                    <h2>
+                        Make today count.
+                    </h2>
+
+                    <p>
+                        Stay consistent, complete your habits,
+                        and become a better version of yourself.
+                    </p>
+
+                    <button
+                        class="primary-button"
+                        id="addHabitHeroBtn"
+                    >
+                        <i class="fa-solid fa-plus"></i>
+                        Add New Habit
+                    </button>
+
+                </div>
+
+                <div class="hero-decoration">
+                    <div class="hero-circle circle-one"></div>
+                    <div class="hero-circle circle-two"></div>
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+
+            </div>
+
+
+            <!-- STAT CARDS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        <i class="fa-solid fa-list-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Habits</span>
+                        <strong id="totalHabits">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+
+                    <div>
+                        <span>Completed Today</span>
+                        <strong id="completedHabits">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+
+                    <div>
+                        <span>Best Streak</span>
+                        <strong id="bestStreak">0 days</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+
+                    <div>
+                        <span>Today's Progress</span>
+                        <strong id="progressText">0%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- DASHBOARD GRID -->
+
+            <div class="dashboard-grid">
+
+                <!-- TODAY HABITS -->
+
+                <div class="content-card today-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                DAILY ROUTINE
+                            </span>
+
+                            <h3>Today's Habits</h3>
+                        </div>
+
+                        <button
+                            class="text-button"
+                            id="viewAllBtn"
+                        >
+                            View all
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+
+                    <div
+                        class="habit-list"
+                        id="todayHabitList"
+                    >
+                    </div>
+
+                    <div
+                        class="empty-state"
+                        id="emptyToday"
+                    >
+                        <div class="empty-icon">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+
+                        <h4>No habits yet</h4>
+
+                        <p>
+                            Start building your routine today.
+                        </p>
+
+                        <button
+                            class="primary-button small"
+                            id="emptyAddBtn"
+                        >
+                            Add Habit
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <!-- PROGRESS -->
+
+                <div class="content-card progress-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                YOUR PROGRESS
+                            </span>
+
+                            <h3>Daily Completion</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-ring-container">
+
+                        <div class="progress-ring">
+
+                            <svg viewBox="0 0 160 160">
+
+                                <circle
+                                    class="progress-bg"
+                                    cx="80"
+                                    cy="80"
+                                    r="68"
+                                ></circle>
+
+                                <circle
+                                    class="progress-value"
+                                    id="progressCircle"
+                                    cx="80"
+                                    cy="80"
+                                    r="68"
+                                ></circle>
+
+                            </svg>
+
+                            <div class="progress-center">
+                                <strong id="ringPercentage">
+                                    0%
+                                </strong>
+
+                                <span>Complete</span>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="motivation-box">
+
+                        <i class="fa-solid fa-quote-left"></i>
+
+                        <p id="motivationText">
+                            Every completed habit is a vote
+                            for the person you want to become.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- WEEKLY OVERVIEW -->
+
+            <div class="content-card weekly-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <span class="section-label">
+                            CONSISTENCY
+                        </span>
+
+                        <h3>Weekly Overview</h3>
+                    </div>
+
+                    <span class="week-label">
+                        Last 7 days
+                    </span>
+
+                </div>
+
+                <div
+                    class="weekly-chart"
+                    id="weeklyChart"
+                ></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= HABITS PAGE ================= -->
+
+        <section
+            class="page-section"
+            id="habitsSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        HABIT MANAGEMENT
+                    </span>
+
+                    <h2>My Habits</h2>
+
+                    <p>
+                        Create and manage your daily routines.
+                    </p>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addHabitBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    New Habit
+                </button>
+
+            </div>
+
+
+            <!-- FILTER BAR -->
+
+            <div class="filter-bar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-search"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search habits..."
+                    >
+
+                </div>
+
+
+                <div class="filter-buttons">
+
+                    <button
+                        class="filter-btn active"
+                        data-filter="all"
+                    >
+                        All
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="pending"
+                    >
+                        Pending
+                    </button>
+
+                    <button
+                        class="filter-btn"
+                        data-filter="completed"
+                    >
+                        Completed
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div
+                class="all-habits-grid"
+                id="allHabitsGrid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- ================= ANALYTICS ================= -->
+
+        <section
+            class="page-section"
+            id="analyticsSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        PERFORMANCE
+                    </span>
+
+                    <h2>Habit Analytics</h2>
+
+                    <p>
+                        Understand your consistency and progress.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="analytics-grid">
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                SUMMARY
+                            </span>
+
+                            <h3>Overall Statistics</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="analytics-stats">
+
+                        <div class="analytics-item">
+                            <span>Total completions</span>
+                            <strong id="totalCompletions">
+                                0
+                            </strong>
+                        </div>
+
+                        <div class="analytics-item">
+                            <span>Average completion</span>
+                            <strong id="averageCompletion">
+                                0%
+                            </strong>
+                        </div>
+
+                        <div class="analytics-item">
+                            <span>Best streak</span>
+                            <strong id="analyticsBestStreak">
+                                0 days
+                            </strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                TOP HABITS
+                            </span>
+
+                            <h3>Most Consistent</h3>
+                        </div>
+
+                    </div>
+
+                    <div id="topHabits"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CALENDAR VIEW ================= -->
+
+        <section
+            class="page-section"
+            id="calendarSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        CALENDAR VIEW
+                    </span>
+
+                    <h2>Monthly Overview</h2>
+
+                    <p>
+                        Track your habit completion throughout the month.
+                    </p>
+                </div>
+
+                <div class="calendar-controls">
+                    <button
+                        class="icon-button"
+                        id="prevMonth"
+                    >
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+
+                    <span id="currentMonth"></span>
+
+                    <button
+                        class="icon-button"
+                        id="nextMonth"
+                    >
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+
+                <div class="calendar-grid" id="calendarGrid">
+                </div>
+
+                <div class="calendar-legend">
+
+                    <div class="legend-item">
+                        <div class="legend-color perfect"></div>
+                        <span>100% Complete</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="legend-color good"></div>
+                        <span>50-99% Complete</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="legend-color fair"></div>
+                        <span>1-49% Complete</span>
+                    </div>
+
+                    <div class="legend-item">
+                        <div class="legend-color none"></div>
+                        <span>No Habits</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= REMINDERS ================= -->
+
+        <section
+            class="page-section"
+            id="remindersSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        REMINDERS
+                    </span>
+
+                    <h2>Habit Reminders</h2>
+
+                    <p>
+                        Set reminders to never miss a habit.
+                    </p>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addReminderBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Reminder
+                </button>
+
+            </div>
+
+            <div
+                class="reminders-list"
+                id="remindersList"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- ================= ACHIEVEMENTS ================= -->
+
+        <section
+            class="page-section"
+            id="achievementsSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        ACHIEVEMENTS
+                    </span>
+
+                    <h2>Your Badges</h2>
+
+                    <p>
+                        Celebrate your habit-building milestones.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="achievements-stats">
+
+                <div class="achievement-stat-card">
+
+                    <div class="achievement-icon">
+                        <i class="fa-solid fa-medal"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Badges</span>
+                        <strong id="totalBadges">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="achievement-stat-card">
+
+                    <div class="achievement-icon">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+
+                    <div>
+                        <span>Total Points</span>
+                        <strong id="totalPoints">0</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div
+                class="achievements-grid"
+                id="achievementsGrid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- ================= NOTES ================= -->
+
+        <section
+            class="page-section"
+            id="notesSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        NOTES
+                    </span>
+
+                    <h2>Habit Notes</h2>
+
+                    <p>
+                        Keep notes about your habits and progress.
+                    </p>
+                </div>
+
+                <button
+                    class="primary-button"
+                    id="addNoteBtn"
+                >
+                    <i class="fa-solid fa-plus"></i>
+                    Add Note
+                </button>
+
+            </div>
+
+            <div
+                class="notes-grid"
+                id="notesGrid"
+            >
+            </div>
+
+        </section>
+
+
+        <!-- ================= SETTINGS ================= -->
+
+        <section
+            class="page-section"
+            id="settingsSection"
+        >
+
+            <div class="section-top">
+
+                <div>
+                    <span class="section-label">
+                        PROFILE & SETTINGS
+                    </span>
+
+                    <h2>Settings</h2>
+
+                    <p>
+                        Customize your habit tracker experience.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                PROFILE
+                            </span>
+
+                            <h3>Your Profile</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="profile-section">
+
+                        <div class="profile-avatar-large">
+                            <span id="profileInitial">U</span>
+                        </div>
+
+                        <form id="profileForm">
+
+                            <div class="form-group">
+
+                                <label for="profileName">
+                                    Your Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileName"
+                                    placeholder="Enter your name"
+                                    maxlength="30"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="profileTitle">
+                                    Title
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="profileTitle"
+                                    placeholder="e.g. Daily Explorer"
+                                    maxlength="20"
+                                >
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="primary-button"
+                            >
+                                Save Profile
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+
+
+
+                <div class="content-card">
+
+                    <div class="card-header">
+
+                        <div>
+                            <span class="section-label">
+                                DATA
+                            </span>
+
+                            <h3>Data Management</h3>
+                        </div>
+
+                    </div>
+
+                    <div class="data-actions">
+
+                        <button
+                            class="secondary-button"
+                            id="exportData"
+                        >
+                            <i class="fa-solid fa-download"></i>
+                            Export Data
+                        </button>
+
+                        <button
+                            class="secondary-button danger"
+                            id="clearData"
+                        >
+                            <i class="fa-solid fa-trash"></i>
+                            Clear All Data
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- ================= REMINDER MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="reminderModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-label">
+                    REMINDER
+                </span>
+
+                <h3 id="reminderModalTitle">
+                    Add Reminder
+                </h3>
+            </div>
+
+            <button
+                class="close-button"
+                id="closeReminderModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="reminderForm">
+
+            <input
+                type="hidden"
+                id="reminderId"
+            >
+
+
+            <div class="form-group">
+
+                <label for="reminderHabit">
+                    Select Habit
+                </label>
+
+                <select id="reminderHabit" required>
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reminderTime">
+                    Time
+                </label>
+
+                <input
+                    type="time"
+                    id="reminderTime"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="reminderDays">
+                    Repeat On
+                </label>
+
+                <div class="days-selector">
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="0"
+                            class="day-checkbox"
+                        >
+                        <span>Sun</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="1"
+                            class="day-checkbox"
+                        >
+                        <span>Mon</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="2"
+                            class="day-checkbox"
+                        >
+                        <span>Tue</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="3"
+                            class="day-checkbox"
+                        >
+                        <span>Wed</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="4"
+                            class="day-checkbox"
+                        >
+                        <span>Thu</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="5"
+                            class="day-checkbox"
+                        >
+                        <span>Fri</span>
+                    </label>
+
+                    <label>
+                        <input
+                            type="checkbox"
+                            value="6"
+                            class="day-checkbox"
+                        >
+                        <span>Sat</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelReminderModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Save Reminder
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= NOTE MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="noteModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-label">
+                    NOTE
+                </span>
+
+                <h3 id="noteModalTitle">
+                    Add Note
+                </h3>
+            </div>
+
+            <button
+                class="close-button"
+                id="closeNoteModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="noteForm">
+
+            <input
+                type="hidden"
+                id="noteId"
+            >
+
+
+            <div class="form-group">
+
+                <label for="noteTitle">
+                    Title
+                </label>
+
+                <input
+                    type="text"
+                    id="noteTitle"
+                    placeholder="Note title"
+                    required
+                    maxlength="50"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="noteHabit">
+                    Related Habit (Optional)
+                </label>
+
+                <select id="noteHabit">
+                    <option value="">No specific habit</option>
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="noteContent">
+                    Content
+                </label>
+
+                <textarea
+                    id="noteContent"
+                    placeholder="Write your note here..."
+                    required
+                    rows="5"
+                    maxlength="500"
+                ></textarea>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelNoteModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Save Note
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= ADD/EDIT MODAL ================= -->
+
+<div
+    class="modal-overlay"
+    id="habitModal"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <div>
+                <span class="section-label">
+                    HABIT
+                </span>
+
+                <h3 id="modalTitle">
+                    Create New Habit
+                </h3>
+            </div>
+
+            <button
+                class="close-button"
+                id="closeModal"
+            >
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+        </div>
+
+
+        <form id="habitForm">
+
+            <input
+                type="hidden"
+                id="habitId"
+            >
+
+
+            <div class="form-group">
+
+                <label for="habitName">
+                    Habit Name
+                </label>
+
+                <input
+                    type="text"
+                    id="habitName"
+                    placeholder="e.g. Drink 2L water"
+                    required
+                    maxlength="50"
+                >
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label for="habitCategory">
+                        Category
+                    </label>
+
+                    <select id="habitCategory">
+
+                        <option value="Health">
+                            Health
+                        </option>
+
+                        <option value="Fitness">
+                            Fitness
+                        </option>
+
+                        <option value="Learning">
+                            Learning
+                        </option>
+
+                        <option value="Mindfulness">
+                            Mindfulness
+                        </option>
+
+                        <option value="Productivity">
+                            Productivity
+                        </option>
+
+                        <option value="Personal">
+                            Personal
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="habitPriority">
+                        Priority
+                    </label>
+
+                    <select id="habitPriority">
+
+                        <option value="Low">
+                            Low
+                        </option>
+
+                        <option value="Medium" selected>
+                            Medium
+                        </option>
+
+                        <option value="High">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="habitIcon">
+                    Icon
+                </label>
+
+                <div class="icon-picker" id="iconPicker">
+
+                    <button
+                        type="button"
+                        class="icon-option selected"
+                        data-icon="fa-droplet"
+                    >
+                        💧
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-option"
+                        data-icon="fa-dumbbell"
+                    >
+                        🏋️
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-option"
+                        data-icon="fa-book"
+                    >
+                        📚
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-option"
+                        data-icon="fa-person-running"
+                    >
+                        🏃
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-option"
+                        data-icon="fa-mug-hot"
+                    >
+                        ☕
+                    </button>
+
+                    <button
+                        type="button"
+                        class="icon-option"
+                        data-icon="fa-bed"
+                    >
+                        😴
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-actions">
+
+                <button
+                    type="button"
+                    class="secondary-button"
+                    id="cancelModal"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-button"
+                >
+                    <i class="fa-solid fa-check"></i>
+                    Save Habit
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- ================= TOAST ================= -->
+
+<div
+    class="toast"
+    id="toast"
+>
+
+    <div class="toast-icon">
+        <i class="fa-solid fa-check"></i>
+    </div>
+
+    <div>
+        <strong id="toastTitle">
+            Success
+        </strong>
+
+        <p id="toastMessage">
+            Habit saved successfully.
+        </p>
+    </div>
+
+</div>
+
+
+<script src="js/storage.js"></script>
+<script src="js/habits.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
